@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template 3: Portfolio Showcase | Senior Electronics Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background: var(--light);
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--dark);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .header-cta {
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .header-cta:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 10rem 2rem 6rem;
+            background: linear-gradient(180deg, var(--white) 0%, var(--light) 100%);
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge-icon {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.875rem 1.75rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--dark);
+            border: 2px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-card {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+
+        .hero-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            background: var(--border);
+            object-fit: cover;
+        }
+
+        .hero-card-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-card-info p {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .hero-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .hero-stat {
+            text-align: center;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 8px;
+        }
+
+        .hero-stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .hero-stat-label {
+            font-size: 0.75rem;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Projects */
+        .projects {
+            background: var(--white);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--light);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .project-image {
+            height: 240px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-category {
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-content p {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .project-tag {
+            background: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--secondary);
+        }
+
+        .project-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Expertise */
+        .expertise {
+            background: var(--dark);
+            color: white;
+        }
+
+        .expertise .section-header h2 {
+            color: white;
+        }
+
+        .expertise .section-header p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .expertise-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .expertise-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+
+        .expertise-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .expertise-card p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+        }
+
+        /* Experience */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .exp-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .exp-logo {
+            width: 60px;
+            height: 60px;
+            background: var(--light);
+            border-radius: 12px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .exp-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .exp-company {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-period {
+            color: var(--secondary);
+            font-size: 0.8rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .exp-description {
+            color: var(--secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--border);
+        }
+
+        .testimonial-info h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-info p {
+            color: var(--secondary);
+            font-size: 0.8rem;
+        }
+
+        /* Contact */
+        .contact {
+            background: var(--light);
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-container h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-container > p {
+            color: var(--secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-method:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .expertise-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .experience-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .header-cta {
+                display: none;
+            }
+
+            .contact-methods {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">Sarah<span>Park</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#expertise">Expertise</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                </ul>
+            </nav>
+            <a href="#contact" class="header-cta">Contact Me</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Engineering Excellence, Proven Results</h1>
+                <p>Principal Electronics Engineer with 22+ years delivering innovative solutions in power systems, embedded design, and product development.</p>
+
+                <div class="hero-badges">
+                    <span class="badge"><span class="badge-icon"></span> Available for Consulting</span>
+                    <span class="badge">IEEE Senior Member</span>
+                    <span class="badge">PE Licensed</span>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">View Portfolio</a>
+                    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="hero-card">
+                    <div class="hero-card-header">
+                        <div class="hero-photo"></div>
+                        <div class="hero-card-info">
+                            <h3>Sarah Park, PE</h3>
+                            <p>Principal Engineer</p>
+                        </div>
+                    </div>
+                    <div class="hero-stats-grid">
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">22+</div>
+                            <div class="hero-stat-label">Years Exp</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">18</div>
+                            <div class="hero-stat-label">Patents</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">75+</div>
+                            <div class="hero-stat-label">Products</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Featured Projects</h2>
+                <p>Selected work showcasing technical depth and business impact</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">&#9889;</div>
+                    <div class="project-content">
+                        <p class="project-category">Power Electronics</p>
+                        <h3>50kW EV Fast Charger</h3>
+                        <p>Led development of DC fast charging system achieving 97% efficiency with novel thermal management approach.</p>
+                        <div class="project-meta">
+                            <div class="project-tags">
+                                <span class="project-tag">SiC</span>
+                                <span class="project-tag">V2G</span>
+                            </div>
+                            <a href="#" class="project-link">View Details &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">&#128225;</div>
+                    <div class="project-content">
+                        <p class="project-category">Medical Devices</p>
+                        <h3>Portable Ultrasound System</h3>
+                        <p>Designed complete analog front-end for handheld diagnostic device, reducing form factor by 60%.</p>
+                        <div class="project-meta">
+                            <div class="project-tags">
+                                <span class="project-tag">FDA</span>
+                                <span class="project-tag">ISO 13485</span>
+                            </div>
+                            <a href="#" class="project-link">View Details &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">&#127760;</div>
+                    <div class="project-content">
+                        <p class="project-category">Industrial IoT</p>
+                        <h3>Smart Grid Sensor Network</h3>
+                        <p>Architected mesh network of 10,000+ nodes for real-time power grid monitoring and fault detection.</p>
+                        <div class="project-meta">
+                            <div class="project-tags">
+                                <span class="project-tag">LoRa</span>
+                                <span class="project-tag">Edge AI</span>
+                            </div>
+                            <a href="#" class="project-link">View Details &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">&#128187;</div>
+                    <div class="project-content">
+                        <p class="project-category">Aerospace</p>
+                        <h3>Satellite Power Management</h3>
+                        <p>Developed radiation-hardened power system for LEO satellite constellation with 15-year design life.</p>
+                        <div class="project-meta">
+                            <div class="project-tags">
+                                <span class="project-tag">Space-Grade</span>
+                                <span class="project-tag">MPPT</span>
+                            </div>
+                            <a href="#" class="project-link">View Details &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="expertise" id="expertise">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Technical Expertise</h2>
+                <p>Deep specialization across the electronics development lifecycle</p>
+            </div>
+            <div class="expertise-grid">
+                <div class="expertise-card">
+                    <div class="expertise-icon">&#9889;</div>
+                    <h3>Power Systems</h3>
+                    <p>DC-DC, AC-DC, inverters, motor control, wide-bandgap semiconductors</p>
+                </div>
+                <div class="expertise-card">
+                    <div class="expertise-icon">&#9881;</div>
+                    <h3>Embedded Design</h3>
+                    <p>ARM Cortex, FPGA, real-time systems, safety-critical firmware</p>
+                </div>
+                <div class="expertise-card">
+                    <div class="expertise-icon">&#128202;</div>
+                    <h3>System Architecture</h3>
+                    <p>Requirements analysis, trade studies, verification planning</p>
+                </div>
+                <div class="expertise-card">
+                    <div class="expertise-icon">&#128101;</div>
+                    <h3>Technical Leadership</h3>
+                    <p>Team building, mentoring, cross-functional coordination</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience" id="experience">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Professional Experience</h2>
+                <p>Track record of increasing responsibility and impact</p>
+            </div>
+            <div class="experience-grid">
+                <div class="exp-card">
+                    <div class="exp-logo">GT</div>
+                    <div class="exp-content">
+                        <h3>Principal Engineer</h3>
+                        <p class="exp-company">GlobalTech Industries</p>
+                        <p class="exp-period">2018 - Present</p>
+                        <p class="exp-description">Leading power electronics architecture for next-gen EV platforms. Managing team of 12 engineers across three continents.</p>
+                    </div>
+                </div>
+                <div class="exp-card">
+                    <div class="exp-logo">MS</div>
+                    <div class="exp-content">
+                        <h3>Senior Staff Engineer</h3>
+                        <p class="exp-company">MedSys Devices</p>
+                        <p class="exp-period">2012 - 2018</p>
+                        <p class="exp-description">Led analog and mixed-signal design for Class III medical devices. 8 FDA 510(k) clearances achieved.</p>
+                    </div>
+                </div>
+                <div class="exp-card">
+                    <div class="exp-logo">AE</div>
+                    <div class="exp-content">
+                        <h3>Staff Engineer</h3>
+                        <p class="exp-company">AeroElectronics</p>
+                        <p class="exp-period">2006 - 2012</p>
+                        <p class="exp-description">Designed power systems for aerospace applications. DO-178C and DO-254 certified products.</p>
+                    </div>
+                </div>
+                <div class="exp-card">
+                    <div class="exp-logo">TC</div>
+                    <div class="exp-content">
+                        <h3>Design Engineer</h3>
+                        <p class="exp-company">TechCorp Systems</p>
+                        <p class="exp-period">2002 - 2006</p>
+                        <p class="exp-description">Developed embedded systems for industrial automation. First products shipped within 8 months of joining.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>What Colleagues Say</h2>
+                <p>Feedback from people I've worked with</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Sarah's technical depth is matched only by her ability to communicate complex concepts clearly. She transformed our power architecture and mentored our junior engineers brilliantly."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar"></div>
+                        <div class="testimonial-info">
+                            <h4>Michael Torres</h4>
+                            <p>VP Engineering, GlobalTech</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Working with Sarah on our FDA submission was exceptional. Her attention to design controls and risk management was instrumental in our first-time clearance."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar"></div>
+                        <div class="testimonial-info">
+                            <h4>Dr. Jennifer Wu</h4>
+                            <p>CTO, MedSys Devices</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Sarah brings rare combination of hands-on technical skills and strategic thinking. Her designs are elegant, manufacturable, and always on schedule."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar"></div>
+                        <div class="testimonial-info">
+                            <h4>David Kim</h4>
+                            <p>Director of Engineering, AeroElectronics</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <h2>Let's Build Something Great</h2>
+            <p>Available for consulting, advisory roles, and technical leadership positions</p>
+
+            <div class="contact-methods">
+                <a href="mailto:sarah.park@email.com" class="contact-method">
+                    &#9993; sarah.park@email.com
+                </a>
+                <a href="#" class="contact-method">
+                    &#128205; San Jose, California
+                </a>
+            </div>
+
+            <div class="social-links">
+                <a href="#" class="social-link">in</a>
+                <a href="#" class="social-link">gh</a>
+                <a href="#" class="social-link">rg</a>
+                <a href="#" class="social-link">gs</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Sarah Park, PE. All rights reserved.</p>
+    </footer>
+</body>
+</html>

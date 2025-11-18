@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template 2: Technical Minimalist | Senior Electronics Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-tertiary: #1a1a1a;
+            --text-primary: #e0e0e0;
+            --text-secondary: #888888;
+            --accent: #00ff88;
+            --accent-dim: #00cc6a;
+            --border: #2a2a2a;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text h1 span {
+            color: var(--accent);
+        }
+
+        .hero-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item .label {
+            color: var(--text-secondary);
+        }
+
+        .meta-item .value {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.9rem;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dim);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+        }
+
+        .hero-visual {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+        }
+
+        .code-block {
+            color: var(--text-secondary);
+        }
+
+        .code-block .keyword {
+            color: #ff79c6;
+        }
+
+        .code-block .string {
+            color: #f1fa8c;
+        }
+
+        .code-block .property {
+            color: var(--accent);
+        }
+
+        .code-block .comment {
+            color: #6272a4;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: border-color 0.2s;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent);
+        }
+
+        .skill-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-card h3::before {
+            content: '>';
+            color: var(--accent);
+            font-family: monospace;
+        }
+
+        .skill-card p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-family: monospace;
+        }
+
+        /* Experience */
+        .experience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .exp-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .exp-item:last-child {
+            border-bottom: none;
+        }
+
+        .exp-period {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .exp-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .exp-company {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .exp-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .project-image {
+            height: 180px;
+            background: var(--bg-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-content p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-text p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+        }
+
+        .contact-link span {
+            color: var(--accent);
+            font-family: monospace;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .exp-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">R.CHEN</div>
+            <ul>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>Senior Electronics<br><span>Engineer</span></h1>
+                <p class="hero-subtitle">Building reliable systems from silicon to software for over two decades.</p>
+
+                <div class="hero-meta">
+                    <div class="meta-item">
+                        <span class="label">Experience:</span>
+                        <span class="value">25 years</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="label">Patents:</span>
+                        <span class="value">12</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="label">Products:</span>
+                        <span class="value">40+</span>
+                    </div>
+                </div>
+
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                    <a href="#projects" class="btn btn-secondary">View Work</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="code-block">
+                    <p><span class="comment">// engineer.config</span></p>
+                    <br>
+                    <p><span class="keyword">const</span> engineer = {</p>
+                    <p>&nbsp;&nbsp;<span class="property">name</span>: <span class="string">"Richard Chen"</span>,</p>
+                    <p>&nbsp;&nbsp;<span class="property">role</span>: <span class="string">"Principal Engineer"</span>,</p>
+                    <p>&nbsp;&nbsp;<span class="property">focus</span>: [</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"Power Electronics"</span>,</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"Embedded Systems"</span>,</p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"FPGA Design"</span></p>
+                    <p>&nbsp;&nbsp;],</p>
+                    <p>&nbsp;&nbsp;<span class="property">status</span>: <span class="string">"Available"</span></p>
+                    <p>};</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Technical Expertise</h2>
+                <p>Core competencies developed over 25 years in the field</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Power Electronics</h3>
+                    <p>High-efficiency converters, GaN/SiC devices, motor control systems</p>
+                    <div class="skill-tags">
+                        <span class="tag">DC-DC</span>
+                        <span class="tag">AC-DC</span>
+                        <span class="tag">Inverters</span>
+                        <span class="tag">PFC</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>FPGA & HDL</h3>
+                    <p>Complex digital systems, signal processing, custom IP cores</p>
+                    <div class="skill-tags">
+                        <span class="tag">Verilog</span>
+                        <span class="tag">VHDL</span>
+                        <span class="tag">Vivado</span>
+                        <span class="tag">Quartus</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Embedded Systems</h3>
+                    <p>Bare-metal and RTOS firmware, ARM Cortex, safety-critical systems</p>
+                    <div class="skill-tags">
+                        <span class="tag">C/C++</span>
+                        <span class="tag">FreeRTOS</span>
+                        <span class="tag">STM32</span>
+                        <span class="tag">MISRA</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>PCB Design</h3>
+                    <p>High-speed digital, RF layouts, power integrity analysis</p>
+                    <div class="skill-tags">
+                        <span class="tag">Altium</span>
+                        <span class="tag">SI/PI</span>
+                        <span class="tag">EMC</span>
+                        <span class="tag">DFM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Experience</h2>
+                <p>Career progression in electronics engineering</p>
+            </div>
+            <div class="experience-list">
+                <div class="exp-item">
+                    <div class="exp-period">2019 - Present</div>
+                    <div class="exp-content">
+                        <h3>Principal Engineer</h3>
+                        <p class="exp-company">Quantum Systems Inc.</p>
+                        <p class="exp-description">Leading architecture decisions for next-gen power management ICs. Managing team of 8 engineers. Reduced development cycles by 40%.</p>
+                    </div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-period">2012 - 2019</div>
+                    <div class="exp-content">
+                        <h3>Senior Staff Engineer</h3>
+                        <p class="exp-company">NovaTech Electronics</p>
+                        <p class="exp-description">Designed power systems for automotive applications. 5 patents filed. Achieved ISO 26262 ASIL-D certification.</p>
+                    </div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-period">2004 - 2012</div>
+                    <div class="exp-content">
+                        <h3>Design Engineer</h3>
+                        <p class="exp-company">CircuitWorks Ltd.</p>
+                        <p class="exp-description">Developed embedded systems for industrial automation. First-pass success rate of 95% on complex PCB designs.</p>
+                    </div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-period">1999 - 2004</div>
+                    <div class="exp-content">
+                        <h3>Electronics Engineer</h3>
+                        <p class="exp-company">TechStart Systems</p>
+                        <p class="exp-description">Entry-level role developing test fixtures and production support systems. Promoted to lead engineer within 3 years.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Featured Projects</h2>
+                <p>Selected work from recent years</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">[Project Image]</div>
+                    <div class="project-content">
+                        <h3>EV Battery Management System</h3>
+                        <p>High-precision BMS for electric vehicles with active cell balancing and ISO 26262 compliance.</p>
+                        <div class="skill-tags">
+                            <span class="tag">Automotive</span>
+                            <span class="tag">Safety-Critical</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">[Project Image]</div>
+                    <div class="project-content">
+                        <h3>10kW GaN Inverter</h3>
+                        <p>Compact bidirectional inverter achieving 98.5% efficiency using GaN FETs.</p>
+                        <div class="skill-tags">
+                            <span class="tag">GaN</span>
+                            <span class="tag">High-Efficiency</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">[Project Image]</div>
+                    <div class="project-content">
+                        <h3>Industrial IoT Gateway</h3>
+                        <p>Multi-protocol gateway supporting Modbus, CAN, and OPC-UA with edge computing.</p>
+                        <div class="skill-tags">
+                            <span class="tag">IoT</span>
+                            <span class="tag">Industrial</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-container">
+            <div class="contact-content">
+                <div class="contact-text">
+                    <h3>Let's Connect</h3>
+                    <p>Available for consulting, technical advisory roles, and challenging engineering projects.</p>
+                    <div class="contact-links">
+                        <a href="#" class="contact-link">
+                            <span>01</span> richard.chen@email.com
+                        </a>
+                        <a href="#" class="contact-link">
+                            <span>02</span> linkedin.com/in/richardchen
+                        </a>
+                        <a href="#" class="contact-link">
+                            <span>03</span> github.com/rchen-ee
+                        </a>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Name" required>
+                    <input type="email" placeholder="Email" required>
+                    <textarea placeholder="Message"></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Richard Chen. Built with precision.</p>
+    </footer>
+</body>
+</html>
